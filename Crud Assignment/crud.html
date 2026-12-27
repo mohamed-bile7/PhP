@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student registration system</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Student registration system</h1>
+        <form action="crud.php" method="post">
+            <label for="id">Student ID</label>
+            <input type="number" id="id" name="id" min="1">
+
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" maxlength="100" required>
+
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" maxlength="20">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="Password" autocomplete="new-password" required>
+
+            <div class="actions">
+                <button type="submit" name="action" value="createstd">Insert</button>
+                <button type="submit" name="action" value="updatestd">Update</button>
+                <button type="submit" name="action" value="deleteone" class="danger" formnovalidate>Delete</button>
+            </div>
+            <div class="actions search">
+                <button type="submit" name="action" value="readone" formnovalidate>Find</button>
+                <button type="submit" name="action" value="readname" formnovalidate>Find by name</button>
+                <button type="submit" name="action" value="readall" formnovalidate>Read all</button>
+            </div>
+        </form>
+
+        <iframe src="table.php" title="Students table"></iframe>
+    </main>
+    <script>
+        // Refresh the table when Back restores a saved page.
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) {
+                document.querySelector("iframe").src = "table.php";
+            }
+        });
+    </script>
+</body>
+</html>
